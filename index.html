@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronunciation Check</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Pronunciation Check</h1>
+                <p class="subtitle">Improve your English pronunciation with AI feedback</p>
+            </div>
+        </header>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="how-it-works-content">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <p>Select a sentence</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <p>Record your voice</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <p>Get instant feedback</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Sentence Selection -->
+            <div class="card sentences-card">
+                <div class="card-header">
+                    <h2>Select a Sentence</h2>
+                </div>
+                <div class="sentence-list">
+                    <button class="sentence-btn active" data-sentence="The quick brown fox jumps over the lazy dog.">
+                        The quick brown fox jumps over the lazy dog.
+                    </button>
+                    <button class="sentence-btn" data-sentence="I would like to order a coffee, please.">
+                        I would like to order a coffee, please.
+                    </button>
+                    <button class="sentence-btn" data-sentence="Can you help me find the nearest train station?">
+                        Can you help me find the nearest train station?
+                    </button>
+                    <button class="sentence-btn" data-sentence="The weather is beautiful today, isn't it?">
+                        The weather is beautiful today, isn't it?
+                    </button>
+                    <button class="sentence-btn" data-sentence="I have been learning English for three years.">
+                        I have been learning English for three years.
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Sentence Display -->
+            <div class="card active-sentence-card">
+                <p id="activeSentence" class="active-sentence-text">The quick brown fox jumps over the lazy dog.</p>
+            </div>
+
+            <!-- Recording Section -->
+            <div class="card recording-card">
+                <div class="recording-center">
+                    <button id="recordBtn" class="record-button" title="Click to start recording">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </button>
+                    <div class="recording-info">
+                        <p id="recordingStatus" class="status">Ready to record</p>
+                        <p id="recordingDuration" class="duration">00:00</p>
+                    </div>
+                </div>
+                <div id="loadingSpinner" class="loading-spinner hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing your pronunciation...</p>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section hidden">
+                <!-- Score Overview -->
+                <div class="card score-overview">
+                    <div class="score-main">
+                        <div class="score-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" class="score-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="score-progress" id="scoreCircle"></circle>
+                            </svg>
+                            <div class="score-value">
+                                <span id="scoreNumber">0</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                        <div class="score-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Accuracy</span>
+                                <span id="accuracyScore" class="detail-value">0%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Fluency</span>
+                                <span id="fluencyScore" class="detail-value">0%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Completeness</span>
+                                <span id="completenessScore" class="detail-value">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Word Feedback -->
+                <div class="card feedback-card">
+                    <div class="card-header">
+                        <h3>Word-by-Word Analysis</h3>
+                    </div>
+                    <div id="wordFeedback" class="word-feedback"></div>
+                </div>
+
+                <!-- Errors -->
+                <div id="errorDetails" class="card error-card hidden">
+                    <div class="card-header">
+                        <h3>Areas for Improvement</h3>
+                    </div>
+                    <div id="errorList" class="error-list"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="retryBtn" class="btn btn-primary">Try Again</button>
+                    <button id="nextBtn" class="btn btn-secondary">Next Sentence</button>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden"></div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <strong>Azure Cognitive Services</strong></p>
+        </footer>
+    </div>
+
+    <script src="js/recorder.js"></script>
+</body>
+</html>
