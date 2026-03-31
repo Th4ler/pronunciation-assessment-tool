@@ -18,6 +18,10 @@ This tool provides real-time pronunciation assessment for English learners. User
 - **Word-by-word Analysis** - Color-coded feedback for each word
 - **Error Detection** - Specific pronunciation mistakes identified
 
+### Demo
+
+![Pronunciation Assessment Tool Demo](demo.gif)
+
 ## Features
 
 - 🎤 **Real-time Audio Recording** - Clean microphone interface with visual feedback
@@ -100,19 +104,66 @@ Or deploy to Apache/Nginx with PHP support.
 
 ## Azure Pricing
 
-### Free Tier
-- **5 audio hours per month** - Enough for testing and development
+### Free Tier (F0)
+- **5 audio hours per month** - Shared between Standard and Custom
 - Includes Speech to Text and Pronunciation Assessment
+- Perfect for testing and development
 
-### Pay-as-You-Go
-- **Speech to Text**: $1.00 per audio hour
-- **Pronunciation Assessment**: $0.30 per audio hour (add-on)
+### Pay-as-You-Go (Standard)
+- **Speech to Text (Real-time)**: $1.00 per audio hour
+- **Pronunciation Assessment (add-on)**: $0.30 per audio hour
 - **Total**: ~$1.30 per audio hour
 
-### Cost Estimation
+### Commitment Tiers – Standard (Monthly)
+For higher volume, Azure offers commitment tiers with better rates:
+
+**Speech to Text (Standard)**
+- $1,600 for 2,000 hours → $0.80/hour
+- $6,500 for 10,000 hours → $0.65/hour
+- $25,000 for 50,000 hours → $0.50/hour
+
+**Pronunciation Assessment (Enhanced add-on)**
+- $480 for 2,000 hours → $0.24/hour
+- $1,950 for 10,000 hours → $0.20/hour
+- $7,500 for 50,000 hours → $0.15/hour
+
+### Commitment Tiers – Connected Container (Monthly)
+Slightly lower rates for containerized deployments:
+
+**Speech to Text (Standard)**
+- $1,520 for 2,000 hours → $0.76/hour
+- $6,175 for 10,000 hours → $0.62/hour
+- $23,750 for 50,000 hours → $0.48/hour
+
+### Commitment Tiers – Disconnected Container (Annual)
+For on-premises deployments (requires special access):
+
+**Speech to Text (Standard)**
+- $74,100/year for 120,000 hours (10,000/month)
+- $285,000/year for 600,000 hours (50,000/month)
+
+---
+
+### Cost Estimation Examples
+
+**Using Pay-as-You-Go:**
 - 100 assessments (10 seconds each): ~$0.36
 - 1,000 assessments: ~$3.60
 - 10,000 assessments: ~$36
+
+**Using Commitment Tier (2,000 hours/month):**
+- Speech to Text: $1,600/month
+- Pronunciation Assessment: $480/month
+- **Total: $2,080/month** (includes 2,000 hours)
+
+---
+
+### Getting Started with Azure Pricing
+
+1. **Start with Free Tier** - Test the tool with 5 hours/month at no cost
+2. **Scale with Pay-as-You-Go** - If usage is under 100 hours/month, pay-as-you-go is most economical
+3. **Consider Commitment Tiers** - If you expect consistent high volume (>100 hours/month), commitment tiers offer 30-50% savings
+4. **Monitor Usage** - Use Azure Portal to track speech service usage and costs
 
 For more details, see [Azure Speech Services Pricing](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/)
 
